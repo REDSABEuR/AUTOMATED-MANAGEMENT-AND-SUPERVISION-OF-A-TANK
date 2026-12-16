@@ -1,0 +1,603 @@
+{
+  "version": 1,
+  "name": "Controle pompe avec esp32 final la fin quoi  ",
+  "parts": [
+    {
+      "id": "esp32s31",
+      "type": "esp32s3",
+      "props": {
+        "wifiRssi": -52,
+        "wifiSsid": "Mokxi-Lab",
+        "wifiPassword": "breadboard",
+        "wifiMac": "",
+        "revision": "1.0"
+      },
+      "x": 260,
+      "y": -280,
+      "rot": 90
+    },
+    {
+      "id": "buzzer1",
+      "type": "buzzer",
+      "props": {},
+      "x": 1120,
+      "y": -120,
+      "rot": 0
+    },
+    {
+      "id": "led1",
+      "type": "led",
+      "props": {
+        "color": "green"
+      },
+      "x": 1280,
+      "y": -60,
+      "rot": 0
+    },
+    {
+      "id": "led2",
+      "type": "led",
+      "props": {
+        "color": "red"
+      },
+      "x": 1400,
+      "y": -60,
+      "rot": 0
+    },
+    {
+      "id": "led3",
+      "type": "led",
+      "props": {
+        "color": "yellow"
+      },
+      "x": 1340,
+      "y": -60,
+      "rot": 0
+    },
+    {
+      "id": "lcd1602rgb1",
+      "type": "lcd1602rgb",
+      "props": {},
+      "x": 1520,
+      "y": -440,
+      "rot": 0
+    },
+    {
+      "id": "sw1",
+      "type": "slideswitch",
+      "props": {},
+      "x": 1780,
+      "y": -120,
+      "rot": 0
+    },
+    {
+      "id": "sw2",
+      "type": "slideswitch",
+      "props": {},
+      "x": 1700,
+      "y": -120,
+      "rot": 0
+    },
+    {
+      "id": "sw3",
+      "type": "slideswitch",
+      "props": {},
+      "x": 1600,
+      "y": -120,
+      "rot": 0
+    },
+    {
+      "id": "bb1",
+      "type": "breadboard",
+      "props": {},
+      "x": 680,
+      "y": -140,
+      "rot": 0,
+      "locked": true
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "props": {
+        "value": 1000,
+        "power": "1/4 W"
+      },
+      "x": 1280,
+      "y": 160,
+      "rot": 90
+    },
+    {
+      "id": "r2",
+      "type": "resistor",
+      "props": {
+        "value": 1000,
+        "power": "1/4 W"
+      },
+      "x": 1340,
+      "y": 160,
+      "rot": 90
+    },
+    {
+      "id": "r3",
+      "type": "resistor",
+      "props": {
+        "value": 1000,
+        "power": "1/4 W"
+      },
+      "x": 1400,
+      "y": 160,
+      "rot": 90
+    },
+    {
+      "id": "relay21",
+      "type": "relay2",
+      "props": {
+        "trigger": "high",
+        "coil": "5V",
+        "pull_ms": 10,
+        "release_ms": 5
+      },
+      "x": 940,
+      "y": -520,
+      "rot": 0
+    },
+    {
+      "id": "waterpump1",
+      "type": "waterpump",
+      "props": {
+        "model": "custom",
+        "voltage": 6,
+        "flow": 120,
+        "resistance": 4,
+        "inertia": 50,
+        "back_emf": 0.85
+      },
+      "x": 1200,
+      "y": -820,
+      "rot": 0
+    },
+    {
+      "id": "waterpump2",
+      "type": "waterpump",
+      "props": {
+        "model": "custom",
+        "voltage": 6,
+        "flow": 120,
+        "resistance": 4,
+        "inertia": 50,
+        "back_emf": 0.85
+      },
+      "x": 1180,
+      "y": -1000,
+      "rot": 0
+    }
+  ],
+  "wires": [
+    {
+      "id": "w1",
+      "from": "esp32s31:5V",
+      "to": "bb1:bp1",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 200,
+          "y": -180
+        },
+        {
+          "x": 720,
+          "y": -180
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "from": "esp32s31:Gd",
+      "to": "bb1:bn2",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 180,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "from": "lcd1602rgb1:GND",
+      "to": "bb1:bn34",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 1500,
+          "y": -360
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "from": "lcd1602rgb1:VCC",
+      "to": "bb1:bp32",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 1460,
+          "y": -340
+        }
+      ]
+    },
+    {
+      "id": "w8",
+      "from": "buzzer1:2",
+      "to": "bb1:bn20",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 1160,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "w9",
+      "from": "lcd1602rgb1:SCL",
+      "to": "esp32s31:9",
+      "color": "#e8a33d",
+      "bends": [
+        {
+          "x": 1420,
+          "y": -300
+        },
+        {
+          "x": 320,
+          "y": -300
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "from": "lcd1602rgb1:SDA",
+      "to": "esp32s31:8",
+      "color": "#ffffff",
+      "bends": [
+        {
+          "x": 380,
+          "y": -320
+        }
+      ]
+    },
+    {
+      "id": "w14",
+      "from": "bb1:f31",
+      "to": "esp32s31:35",
+      "color": "#d94f9c",
+      "bends": [
+        {
+          "x": 1300,
+          "y": 360
+        },
+        {
+          "x": 360,
+          "y": 360
+        }
+      ]
+    },
+    {
+      "id": "w15",
+      "from": "bb1:f34",
+      "to": "esp32s31:36",
+      "color": "#d94f9c",
+      "bends": [
+        {
+          "x": 1360,
+          "y": 320
+        },
+        {
+          "x": 380,
+          "y": 320
+        }
+      ]
+    },
+    {
+      "id": "w16",
+      "from": "bb1:f37",
+      "to": "esp32s31:37",
+      "color": "#d94f9c",
+      "bends": [
+        {
+          "x": 1420,
+          "y": 300
+        },
+        {
+          "x": 400,
+          "y": 300
+        }
+      ]
+    },
+    {
+      "id": "w17",
+      "from": "bb1:h23",
+      "to": "esp32s31:47",
+      "color": "#1f9d55",
+      "bends": [
+        {
+          "x": 1140,
+          "y": 140
+        },
+        {
+          "x": 280,
+          "y": 140
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "from": "bb1:i48",
+      "to": "bb1:bn40",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 1640,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "from": "bb1:i53",
+      "to": "bb1:bn44",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 1740,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "from": "bb1:i57",
+      "to": "bb1:bn47",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 1820,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "w19",
+      "from": "relay21:GND",
+      "to": "bb1:bn3",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 880,
+          "y": -500
+        },
+        {
+          "x": 880,
+          "y": 220
+        }
+      ]
+    },
+    {
+      "id": "w20",
+      "from": "relay21:IN1",
+      "to": "esp32s31:16",
+      "color": "#20b2c6",
+      "bends": [
+        {
+          "x": 440,
+          "y": -480
+        }
+      ]
+    },
+    {
+      "id": "w21",
+      "from": "relay21:IN2",
+      "to": "esp32s31:17",
+      "color": "#20b2c6",
+      "bends": [
+        {
+          "x": 420,
+          "y": -460
+        }
+      ]
+    },
+    {
+      "id": "w24",
+      "from": "waterpump1:V+",
+      "to": "relay21:NO2",
+      "color": "#1c71d8",
+      "bends": [
+        {
+          "x": 1080,
+          "y": -720
+        }
+      ]
+    },
+    {
+      "id": "w27",
+      "from": "waterpump2:V+",
+      "to": "relay21:NO1",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": 1000,
+          "y": -900
+        }
+      ]
+    },
+    {
+      "id": "w18",
+      "from": "relay21:VCC",
+      "to": "bb1:bp2",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 740,
+          "y": -440
+        }
+      ]
+    },
+    {
+      "id": "w22",
+      "from": "relay21:COM1",
+      "to": "bb1:bp3",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 1020,
+          "y": -540
+        },
+        {
+          "x": 760,
+          "y": -540
+        }
+      ]
+    },
+    {
+      "id": "w23",
+      "from": "relay21:COM2",
+      "to": "bb1:bp4",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 1100,
+          "y": -580
+        },
+        {
+          "x": 780,
+          "y": -580
+        }
+      ]
+    },
+    {
+      "id": "w25",
+      "from": "waterpump1:V-",
+      "to": "bb1:bn9",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 1220,
+          "y": -640
+        },
+        {
+          "x": 900,
+          "y": -640
+        }
+      ]
+    },
+    {
+      "id": "w26",
+      "from": "waterpump2:V-",
+      "to": "bb1:bn10",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 920,
+          "y": -880
+        }
+      ]
+    },
+    {
+      "id": "w11",
+      "from": "bb1:i49",
+      "to": "esp32s31:4",
+      "color": "#8a5cf5",
+      "bends": [
+        {
+          "x": 1660,
+          "y": 60
+        },
+        {
+          "x": 540,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "w12",
+      "from": "bb1:i54",
+      "to": "esp32s31:5",
+      "color": "#8a5cf5",
+      "bends": [
+        {
+          "x": 1760,
+          "y": 100
+        },
+        {
+          "x": 520,
+          "y": 100
+        }
+      ]
+    },
+    {
+      "id": "w13",
+      "from": "bb1:i58",
+      "to": "esp32s31:6",
+      "color": "#8a5cf5",
+      "bends": [
+        {
+          "x": 1840,
+          "y": 120
+        },
+        {
+          "x": 500,
+          "y": 120
+        }
+      ]
+    },
+    {
+      "id": "w28",
+      "from": "bb1:f38",
+      "to": "bb1:e38",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 1440,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "w29",
+      "from": "bb1:f35",
+      "to": "bb1:e35",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 1380,
+          "y": 60
+        }
+      ]
+    },
+    {
+      "id": "w30",
+      "from": "bb1:f32",
+      "to": "bb1:e32",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 1320,
+          "y": 60
+        }
+      ]
+    }
+  ],
+  "projects": {
+    "*": {
+      "files": {
+        "sketch.ino": "// Mokxi.\n// This circuit has no board, so Run simulates the parts only.\n// Add a board and pick a program in its Firmware panel: the editor then shows\n// that program's source, and Run builds what you type here for that board.\n\nvoid setup() {\n  pinMode(13, OUTPUT);\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  digitalWrite(13, HIGH);\n  delay(500);\n  digitalWrite(13, LOW);\n  delay(500);\n}\n"
+      },
+      "main": "sketch.ino"
+    },
+    "esp32s31": {
+      "files": {
+        "sketch.ino": "\n#include <Wire.h>\n#include \"rgb_lcd.h\"\n\n// Detecteurs\n#define DETECTEUR_1 4\n#define DETECTEUR_2 5\n#define DETECTEUR_3 6\n\n// LED\n#define LED_VERTE 35\n#define LED_ORANGE 37\n#define LED_ROUGE 36\n\n// Buzzer\n#define BUZZER 47\n\n// Pompes (relais double)\n#define POMPE_1 16\n#define POMPE_2 17\n\n// LCD\n#define SDA_PIN 8\n#define SCL_PIN 9\n\nrgb_lcd lcd;\n\nvoid setup() {\n  Serial.begin(115200);\n\n  // Detecteurs\n  pinMode(DETECTEUR_1, INPUT_PULLUP);\n  pinMode(DETECTEUR_2, INPUT_PULLUP);\n  pinMode(DETECTEUR_3, INPUT_PULLUP);\n\n  // LED\n  pinMode(LED_VERTE, OUTPUT);\n  pinMode(LED_ORANGE, OUTPUT);\n  pinMode(LED_ROUGE, OUTPUT);\n\n  // Buzzer\n  pinMode(BUZZER, OUTPUT);\n\n  // Pompes\n  pinMode(POMPE_1, OUTPUT);\n  pinMode(POMPE_2, OUTPUT);\n\n  // Au demarrage : pompes arretees\n  digitalWrite(POMPE_1, LOW);\n  digitalWrite(POMPE_2, LOW);\n\n  // I2C\n  Wire.begin(SDA_PIN, SCL_PIN);\n\n  // LCD\n  lcd.begin(16, 2);\n  lcd.setRGB(0, 255, 0);\n\n  lcd.setCursor(0, 0);\n  lcd.print(\"Niveau normal\");\n\n  lcd.setCursor(0, 1);\n  lcd.print(\"Detecteurs: 1/3\");\n\n  Serial.println(\"Systeme initialise - Niveau 1\");\n}\n\nvoid loop() {\n\n  // Lecture des detecteurs\n  bool detecteur1 = (digitalRead(DETECTEUR_1) == LOW);\n  bool detecteur2 = (digitalRead(DETECTEUR_2) == LOW);\n  bool detecteur3 = (digitalRead(DETECTEUR_3) == LOW);\n\n  // Comptage des detecteurs actifs\n  int nombreActifs = detecteur1 + detecteur2 + detecteur3;\n\n  // Remise a zero des LED et du buzzer\n  digitalWrite(LED_VERTE, LOW);\n  digitalWrite(LED_ORANGE, LOW);\n  digitalWrite(LED_ROUGE, LOW);\n  digitalWrite(BUZZER, LOW);\n\n  // Pompes arretees par defaut\n  digitalWrite(POMPE_1, LOW);\n  digitalWrite(POMPE_2, LOW);\n\n  // NIVEAU 1 : NORMAL\n  if (nombreActifs <= 1) {\n\n    digitalWrite(LED_VERTE, HIGH);\n\n    digitalWrite(POMPE_1, LOW);\n    digitalWrite(POMPE_2, LOW);\n\n    lcd.setRGB(0, 255, 0);\n    lcd.setCursor(0, 0);\n    lcd.print(\"Niveau normal   \");\n\n    Serial.println(\"Niveau 1 - Normal\");\n\n  }\n\n  // NIVEAU 2 : MOYEN\n  else if (nombreActifs == 2) {\n\n    digitalWrite(LED_VERTE, HIGH);\n    digitalWrite(LED_ORANGE, HIGH);\n\n    // Pompe 1 active\n    digitalWrite(POMPE_1, HIGH);\n    digitalWrite(POMPE_2, LOW);\n\n    lcd.setRGB(255, 150, 0);\n    lcd.setCursor(0, 0);\n    lcd.print(\"Niveau moyen    \");\n\n    Serial.println(\"Niveau 2 - Pompe 1 active\");\n\n  }\n\n  // NIVEAU 3 : CRITIQUE\n  else if (nombreActifs == 3) {\n\n    digitalWrite(LED_VERTE, HIGH);\n    digitalWrite(LED_ORANGE, HIGH);\n    digitalWrite(LED_ROUGE, HIGH);\n\n    digitalWrite(BUZZER, HIGH);\n\n    // Les deux pompes actives\n    digitalWrite(POMPE_1, HIGH);\n    digitalWrite(POMPE_2, HIGH);\n\n    lcd.setRGB(255, 0, 0);\n    lcd.setCursor(0, 0);\n    lcd.print(\"Niveau critique\");\n\n    Serial.println(\"Niveau 3 - Deux pompes actives\");\n\n  }\n\n  // Affichage LCD\n  lcd.setCursor(0, 1);\n  lcd.print(\"Detecteurs: \");\n  lcd.print(nombreActifs);\n  lcd.print(\"/3   \");\n\n  delay(200);\n}\n"
+      },
+      "main": "sketch.ino"
+    }
+  }
+}
