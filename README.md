@@ -1,4 +1,4 @@
-# 💧 Automated Water Tank Monitoring and Drainage System
+# Automated Water Tank Monitoring and Drainage System
 
 ## 1. Project Overview
 
