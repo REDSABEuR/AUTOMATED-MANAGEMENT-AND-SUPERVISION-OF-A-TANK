@@ -8,11 +8,12 @@ The tank is filled by an external system, which is not included in the scope of 
 
 Water level monitoring is performed using three sensors installed at different heights inside the tank. Their signals are transmitted to an ESP32-S3 microcontroller, which processes the information and controls the different components.
 
-The system operates using three different levels:
+The system operates according to three water level sensors:
 
-- 🟢 **Level 1 – Normal:** The green LED is ON, and both pumps remain OFF.
-- 🟠 **Level 2 – Medium:** The green and orange LEDs are ON, and the first pump is activated.
-- 🔴 **Level 3 – Critical:** All three LEDs are ON, both pumps are activated, and an audible alarm is triggered.
+- 🟢 **Level 1 – Normal:** The first sensor is inactive. Both pumps remain OFF.
+- 🟠 **Level 2 – Medium:** The first sensor is activated. Pump 1 starts operating.
+- 🔴 **Level 3 – High:** The first and second sensors are activated. Both pumps operate.
+- 🚨 **Critical level:** All three sensors are activated. Both pumps operate and an audible and visual alarm is triggered.
 
 An LCD screen displays the current water level locally. A Web interface hosted by the ESP32 is also planned to allow users to monitor the system remotely.
 
@@ -32,78 +33,82 @@ The ESP32-S3 acts as the central controller, connecting the information processi
 
 ---
 
-## 3. Functional Diagram
+## 3. Functional Architecture – Information and Energy Chains
 
-The functional diagram represents the different operations performed by the system, from water level detection to tank drainage.
+The functional architecture is based on two complementary chains: the information chain and the energy chain.
+
+The information chain collects and processes data from the water level sensors. It then sends control commands to the energy chain to operate the pumps.
+
+The energy chain supplies and distributes electrical energy to the different components before converting it into mechanical energy to drain the water tank.
+
+### 3.1 Combined Information and Energy Chain
 
 ```mermaid
-flowchart TD
-    A["Detect water level"] --> B["Acquire information"]
-    B --> C["Process information using ESP32"]
-    C --> D["Determine tank water level"]
-    D --> E["Control system components"]
-    E --> F["Activate pumps"]
-    E --> G["Control LEDs and buzzer"]
-    E --> H["Display information on LCD"]
-    E --> I["Update Web interface"]
+flowchart TB
+    subgraph INFO["INFORMATION CHAIN"]
+        direction LR
+        A["ACQUIRE<br/>3 water level sensors"]
+        B["PROCESS<br/>ESP32-S3"]
+        C["COMMUNICATE<br/>LCD, Web interface,<br/>LEDs and buzzer"]
+        A --> B --> C
+    end
+
+    subgraph ENERGY["ENERGY CHAIN"]
+        direction LR
+        D["SUPPLY<br/>Electrical power supply"]
+        E["DISTRIBUTE<br/>Dual-channel relay module"]
+        F["CONVERT<br/>Electric pumps"]
+        G["TRANSMIT<br/>Hydraulic circuit"]
+        D --> E --> F --> G
+    end
+
+    H["Water level<br/>inside the tank"] --> A
+    C -->|"Control commands"| E
+    G --> I["ACTION<br/>Drain the water tank"]
+
+    style A fill:#dbeafe,stroke:#2563eb
+    style B fill:#dbeafe,stroke:#2563eb
+    style C fill:#dbeafe,stroke:#2563eb
+    style D fill:#fef3c7,stroke:#d97706
+    style E fill:#fef3c7,stroke:#d97706
+    style F fill:#fef3c7,stroke:#d97706
+    style G fill:#fef3c7,stroke:#d97706
+    style I fill:#fed7aa,stroke:#c2410c
 ```
 
-This diagram illustrates how information from the sensors is processed and used to control the different components automatically.
+### 3.2 Information Chain Description
 
----
-
-## 4. Information Processing Chain
-
-The information processing chain includes all the elements responsible for collecting, processing, and transmitting system information.
-
-It is divided into three main functions:
-
-1. **Acquire:** Collect information from the three water level sensors.
-2. **Process:** Analyze sensor states using the ESP32-S3 to determine the water level.
-3. **Communicate:** Send information to the signaling devices and monitoring interfaces.
-
-### Information chain
-
-| Function | Components | Purpose |
+| Function | Component | Role |
 |---|---|---|
-| Acquire | 3 water level sensors | Detect water at different heights. |
-| Process | ESP32-S3 | Analyze sensor signals and determine the water level. |
+| Acquire | Three water level sensors | Detect the water level inside the tank. |
+| Process | ESP32-S3 | Analyze sensor signals and determine the operating level. |
 | Communicate | LEDs and buzzer | Provide visual and audible warnings. |
 | Communicate | LCD display | Show the water level locally. |
-| Communicate | Wi-Fi and Web server | Allow remote monitoring. |
+| Communicate | Wi-Fi and Web interface | Provide remote monitoring. |
 
-The ESP32 is therefore the central processing unit of the information chain.
+### 3.3 Energy Chain Description
 
----
-
-## 5. Energy Chain
-
-The energy chain represents the different elements responsible for supplying and distributing electrical energy to the system.
-
-It includes several functions:
-
-1. **Supply:** Provide the electrical energy required by the system.
-2. **Distribute:** Distribute electrical energy to the different components.
-3. **Convert:** Convert electrical energy into mechanical energy using the pumps.
-4. **Transmit:** Transfer mechanical energy to the pumping mechanism.
-5. **Act:** Remove water from the tank.
-
-### Energy chain
-
-| Function | Components | Purpose |
+| Function | Component | Role |
 |---|---|---|
-| Supply | Electrical power supply | Provide electrical energy to the system. |
-| Distribute | Electrical wiring | Distribute energy between circuits. |
-| Distribute | Relay module | Switch power to the pumps. |
-| Convert | Electric pumps | Convert electrical energy into mechanical energy. |
+| Supply | Electrical power supply | Provide the electrical energy required by the system. |
+| Distribute | Electrical wiring and relay module | Distribute and switch electrical power. |
+| Convert | Two electric pumps | Convert electrical energy into mechanical energy. |
 | Transmit | Hydraulic circuit | Transport water towards the outlet. |
-| Act | Water pumps | Drain the tank. |
+| Act | Drainage system | Remove water from the tank. |
 
-The energy chain ensures that all components receive the electrical power required for their operation.
+### 3.4 Material and Energy Flows
+
+- **Energy input:** Electrical energy supplied to the installation.
+- **Physical quantity:** Water level detected by the three sensors.
+- **Control commands:** Signals sent by the ESP32-S3 to the relay module.
+- **Material to be Processed:** Water stored inside the tank.
+- **Processed Material:** Water evacuated from the tank.
+
+The ESP32-S3 acts as the link between the information chain and the energy chain. It uses sensor information to determine when the pumps must operate.
 
 ---
 
-## 6. Power Control Chain
+## 4. Power Control Chain
 
 The power control chain describes how electrical power is switched and delivered to the pumps.
 
@@ -111,7 +116,7 @@ In this project, the ESP32 does not directly power the pump motors. Instead, it 
 
 This module contains two independent relays, allowing each pump to be controlled separately.
 
-### Relay configuration
+### 4.1 Relay Configuration
 
 The selected configuration is:
 
@@ -121,21 +126,33 @@ The selected configuration is:
 
 This configuration allows the system to activate one pump or both pumps depending on the detected water level.
 
-### Power control chain
+### 4.2 Power Control Diagram
 
-| Stage | Component | Function |
-|---|---|---|
-| Control | ESP32-S3 | Sends control signals. |
-| Switching | Dual-channel relay module | Switches the electrical supply to each pump. |
-| Power | Electrical power supply | Provides the energy required by the pumps. |
-| Conversion | Water pumps | Convert electrical energy into mechanical energy. |
-| Action | Hydraulic circuit | Allows water to be evacuated from the tank. |
+```mermaid
+flowchart LR
+    A["Pump power supply"] --> B["Relay contacts"]
+    B --> C["Water pump 1"]
+    B --> D["Water pump 2"]
 
-### Power control operation
+    F["ESP32-S3"] -->|"GPIO 16 and GPIO 17"| G["Dual-channel relay module"]
+    G --> B
+
+    C --> H["Water drainage"]
+    D --> H
+
+    style A fill:#fef3c7,stroke:#d97706
+    style F fill:#dbeafe,stroke:#2563eb
+    style G fill:#dbeafe,stroke:#2563eb
+    style C fill:#dcfce7,stroke:#16a34a
+    style D fill:#dcfce7,stroke:#16a34a
+```
+
+### 4.3 Power Control Operation
 
 - **Level 1:** Neither relay is activated. Both pumps remain OFF.
 - **Level 2:** Relay channel 1 is activated, powering pump 1.
 - **Level 3:** Both relay channels are activated, powering both pumps simultaneously.
+- **Critical level:** Both pumps remain ON, while the visual and audible alarms are activated.
 
 The relay module separates the low-power control signals generated by the ESP32 from the electrical power circuit used by the pumps.
 
@@ -143,9 +160,9 @@ The relay module separates the low-power control signals generated by the ESP32 
 
 ---
 
-## 7. Hardware Components
+## 5. Hardware Components
 
-### 7.1 ESP32-S3 Development Board
+### 5.1 ESP32-S3 Development Board
 
 The ESP32-S3 is the main controller of the system. It receives information from the sensors, processes the data, and controls the different components.
 
@@ -154,7 +171,7 @@ Its built-in Wi-Fi connectivity also makes it possible to develop a Web interfac
 **Technical documentation:**
 - [ESP32-S3 Datasheet – Espressif](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf)
 
-### 7.2 Water Level Sensors
+### 5.2 Water Level Sensors
 
 The three sensors detect the presence of water at different heights inside the tank.
 
@@ -165,7 +182,7 @@ Their electrical signals are transmitted to the ESP32 to determine which water l
 
 *The exact datasheet depends on the sensor model used.*
 
-### 7.3 RGB LCD 16x2 Display
+### 5.3 RGB LCD 16x2 Display
 
 The LCD screen displays the detected water level and the number of activated sensors.
 
@@ -174,7 +191,7 @@ Its RGB backlight changes color depending on the system status: green, orange, o
 **Technical documentation:**
 - [Grove LCD RGB Backlight – Seeed Studio](https://wiki.seeedstudio.com/Grove-LCD_RGB_Backlight/)
 
-### 7.4 Dual-Channel Relay Module
+### 5.4 Dual-Channel Relay Module
 
 The project uses **one dual-channel relay module**, which contains two independent relays.
 
@@ -188,7 +205,7 @@ This configuration allows independent control of both pumps using two separate E
 **Reference documentation:**
 - [5V Dual-Channel Relay Module – Components101](https://components101.com/switches/5v-two-channel-relay-module-pinout-features-applications-working-datasheet)
 
-### 7.5 Indicator LEDs
+### 5.5 Indicator LEDs
 
 Three LEDs provide visual information about the system status:
 
@@ -199,7 +216,7 @@ Three LEDs provide visual information about the system status:
 **Reference documentation:**
 - [5 mm LED Datasheet – Kingbright](https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf)
 
-### 7.6 Buzzer
+### 5.6 Buzzer
 
 The buzzer generates an audible alarm when the critical water level is reached.
 
@@ -208,32 +225,34 @@ It provides an additional warning alongside the red LED.
 **Reference documentation:**
 - [Sounders and Buzzers – Murata](https://www.murata.com/en-global/products/sound/sounder)
 
-### 7.7 Water Pumps
+### 5.7 Water Pumps
 
 The two electric pumps are responsible for draining the tank.
 
-Pump 1 operates when the first level sensor is activated. Pump 2 is activated as well when the second level sensor is reached.
+Pump 1 operates when the first sensor is activated. Pump 2 is activated as well when the second sensor is reached.
 
-When the third sensor is activated, the system triggers the critical-level visual and audible alarm.
+When the third sensor is activated, both pumps continue operating and the critical-level visual and audible alarm is triggered.
 
 *The technical documentation depends on the exact pump models used.*
 
 ---
 
-## 8. System Operation Summary
+## 6. System Operation Summary
 
-| State | Sensor condition | Pump 1 | Pump 2 | Red LED | Buzzer |
-|---|---|---|---|---|---|
-| Level 1 | N1 inactive | OFF | OFF | OFF | OFF |
-| Level 2 | N1 active, N2 inactive | ON | OFF | OFF | OFF |
-| Level 3 | N1, N2 active; N3 inactive | ON | ON | OFF | OFF |
-| Critical | N1, N2 and N3 active | ON | ON | ON | ON |
+The following table summarizes the operation according to the sensor states described in the project algorithm.
 
-The table follows the control logic shown in the project flowchart.
+| State | Sensor N1 | Sensor N2 | Sensor N3 | Pump 1 | Pump 2 | Red LED | Buzzer |
+|---|---|---|---|---|---|---|---|
+| Normal | OFF | - | - | OFF | OFF | OFF | OFF |
+| Medium | ON | OFF | - | ON | OFF | OFF | OFF |
+| High | ON | ON | OFF | ON | ON | OFF | OFF |
+| Critical | ON | ON | ON | ON | ON | ON | ON |
+
+**Note:** The green and orange LEDs are not represented in this table. Their activation must follow the desired signaling configuration.
 
 ---
 
-## 9. Software Overview
+## 7. Software Overview
 
 The program is written in C++ using the Arduino IDE and is designed to run on the ESP32-S3 board.
 
@@ -246,7 +265,7 @@ Depending on the detected level, the program controls the LEDs, pumps, buzzer, a
 
 A delay of 200 milliseconds is used between monitoring cycles.
 
-### Libraries used
+### 7.1 Libraries Used
 
 ```cpp
 #include <Wire.h>
@@ -256,7 +275,7 @@ A delay of 200 milliseconds is used between monitoring cycles.
 - `Wire.h`: Enables I2C communication with compatible devices.
 - `rgb_lcd.h`: Provides functions to control the RGB LCD display.
 
-### GPIO pin assignment
+### 7.2 GPIO Pin Assignment
 
 | Component | ESP32-S3 GPIO |
 |---|---:|
@@ -274,7 +293,7 @@ A delay of 200 milliseconds is used between monitoring cycles.
 
 ---
 
-## 10. Program Algorithm and Flowchart
+## 8. Program Algorithm and Flowchart
 
 The following flowchart represents the control algorithm used by the system.
 
@@ -282,7 +301,7 @@ The program starts by initializing the ESP32 and configuring the three sensor in
 
 It then continuously reads the sensors and checks their states.
 
-### Algorithm description
+### 8.1 Algorithm Description
 
 1. Initialize the ESP32 and configure sensors N1, N2 and N3 as inputs.
 2. Read the three sensor states.
@@ -301,7 +320,7 @@ It then continuously reads the sensors and checks their states.
    - If YES, repeat the monitoring cycle.
    - If NO, stop the pumps and alarm.
 
-### Flowchart
+### 8.2 Flowchart
 
 ```mermaid
 flowchart TD
@@ -344,7 +363,7 @@ This flowchart provides a visual representation of the decision-making process a
 
 ---
 
-## 11. GitHub Repository Structure
+## 9. GitHub Repository Structure
 
 Suggested repository organization:
 
@@ -363,19 +382,21 @@ Water-Tank-Monitoring/
 └── LICENSE
 ```
 
-The `README.md` file contains the project documentation, functional diagrams, information chain, energy chain, power control chain, hardware descriptions, and software overview.
+The `README.md` file contains the project documentation, functional architecture, information chain, energy chain, power control chain, hardware descriptions, and software overview.
 
 The `docs/images/` folder can be used to store additional project photographs or diagrams when needed.
 
 ---
 
-## 12. Conclusion
+## 10. Conclusion
 
 This project demonstrates the development of an automated water tank monitoring and drainage system based on an ESP32-S3 microcontroller.
 
 The combination of water level sensors, relay control, electric pumps, and signaling devices provides automatic tank monitoring and drainage management.
 
-Separating the information chain, energy chain, and power control chain makes it easier to understand the complete operation of the installation, from sensor acquisition to pump activation.
+The separation between the information chain and the energy chain makes it easier to understand the complete operation of the installation, from sensor acquisition to pump activation.
+
+The project also highlights the importance of the power control chain, which allows the ESP32 to control the pumps safely through a dual-channel relay module.
 
 This project brings together several technical concepts, including electronics, embedded programming, power control, and communication.
 
